@@ -1,0 +1,18 @@
+dataset:
+  name: shang_tu_cylinder_wake_piv
+  record_url: https://doi.org/10.5281/zenodo.20765567
+  download_url: https://zenodo.org/records/20765567/files/cylinder_vel.mat?download=1
+  filename: cylinder_vel.mat
+  md5: 4cc876439c48f7970afa477ea17d217a
+  expected_variables:
+    - u
+    - v
+    - x
+    - y
+  sampling_frequency_hz: 20.0
+  reynolds_number: 413
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  artifacts_dir: artifacts

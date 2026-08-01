@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pde-mlops"
+version = "0.1.0"
+description = "An educational MLOps pipeline for physics-informed neural operators"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "h5py>=3.11,<4",
+    "PyYAML>=6.0,<7",
+    "scipy>=1.13,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2,<9",
+    "ruff>=0.5,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
