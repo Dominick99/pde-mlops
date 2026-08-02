@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.venv/
+*.egg-info/
+
+# Local data and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+artifacts/*
+!artifacts/.gitkeep
+
+# Interrupted downloads
+*.part
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
