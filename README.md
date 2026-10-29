@@ -5,8 +5,9 @@ prototype uses experimental particle image velocimetry (PIV) measurements of a
 cylinder wake.
 
 The project is intentionally being built in small vertical slices. The current
-slice downloads the source dataset reproducibly and inspects its structure; it
-does not train a model yet.
+slice downloads the source dataset reproducibly and inspects its structure.
+We also have a notebook that trains a graph neural operator on the AirfRANS
+dataset, scaffolded for Databricks and MLflow (see below).
 
 ## Dataset
 
@@ -55,7 +56,24 @@ uv run pytest
 
 ## Current scope
 
-The repository currently covers data provenance, checksum verification, and
-structural inspection. Dataset preparation, visual validation, FNO training,
-physics losses, MLflow, containers, and deployment will be added in later
-milestones after this foundation is reviewed.
+The repository covers data provenance, checksum verification, structural
+inspection, and an initial AirfRANS training notebook scaffold. Full training
+validation, physics losses, containers, and deployment remain future work.
+
+## AirfRANS graph neural operator notebook
+
+[`notebooks/airfrans_gno_databricks.ipynb`](notebooks/airfrans_gno_databricks.ipynb)
+trains a graph neural operator on the AirfRANS dataset using PyTorch, Databricks,
+and MLflow. It includes a radius graph integral model, simulation-level
+training/validation split, train-only normalization, a training loop, metrics,
+and best-checkpoint logging.
+
+This is scaffolding and has not been run end to end. Import the notebook into
+Databricks, attach a PyTorch-capable ML runtime, install `airfrans`, and stage
+the extracted dataset in a Unity Catalog Volume. Set the `data_root` and
+`experiment` widgets before running. The notebook documents the expected data
+layout, permissions, remaining work, and optional local execution. Its training
+dependencies are separate from the existing uv environment and lockfile.
+
+AirfRANS is a separate airfoil simulation dataset from the cylinder-wake PIV
+prototype above. The notebook does not download data automatically.
